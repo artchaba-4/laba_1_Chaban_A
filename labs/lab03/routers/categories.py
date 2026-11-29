@@ -25,7 +25,7 @@ def get_categories() -> list[dict]:
     try:
         return repository.list_categories()
     except sqlite3.Error as exc:
-        logger.exception("Помилка бази даних під час отримання категорій: %s", exc)
+        logger.exception("Помилка бази даних під час отримання категорій")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Внутрішня помилка сервера під час читання категорій.",
@@ -48,7 +48,7 @@ def create_category(payload: CategoryCreate) -> dict:
             status_code=status.HTTP_409_CONFLICT, detail=str(exc)
         ) from exc
     except sqlite3.Error as exc:
-        logger.exception("Помилка бази даних під час створення категорії: %s", exc)
+        logger.exception("Помилка бази даних під час створення категорії")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Внутрішня помилка сервера під час створення категорії.",
@@ -79,7 +79,7 @@ def delete_category(
             status_code=status.HTTP_409_CONFLICT, detail=str(exc)
         ) from exc
     except sqlite3.Error as exc:
-        logger.exception("Помилка бази даних під час видалення категорії: %s", exc)
+        logger.exception("Помилка бази даних під час видалення категорії")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Внутрішня помилка сервера під час видалення категорії.",

@@ -55,7 +55,7 @@ def get_records(
             offset=offset,
         )
     except sqlite3.Error as exc:
-        logger.exception("Помилка бази даних під час вибірки записів: %s", exc)
+        logger.exception("Помилка бази даних під час вибірки записів")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Внутрішня помилка сервера під час читання записів.",
@@ -79,7 +79,7 @@ def get_record(
             status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)
         ) from exc
     except sqlite3.Error as exc:
-        logger.exception("Помилка бази даних під час читання запису: %s", exc)
+        logger.exception("Помилка бази даних під час читання запису")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Внутрішня помилка сервера під час читання запису.",
@@ -109,7 +109,7 @@ def create_record(payload: RecordCreate) -> dict:
             status_code=status.HTTP_409_CONFLICT, detail=str(exc)
         ) from exc
     except sqlite3.Error as exc:
-        logger.exception("Помилка бази даних під час створення запису: %s", exc)
+        logger.exception("Помилка бази даних під час створення запису")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Внутрішня помилка сервера під час створення запису.",
@@ -141,7 +141,7 @@ def replace_record(
             status_code=status.HTTP_409_CONFLICT, detail=str(exc)
         ) from exc
     except sqlite3.Error as exc:
-        logger.exception("Помилка бази даних під час оновлення запису: %s", exc)
+        logger.exception("Помилка бази даних під час оновлення запису")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Внутрішня помилка сервера під час оновлення запису.",
@@ -165,7 +165,7 @@ def delete_record(
             status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)
         ) from exc
     except sqlite3.Error as exc:
-        logger.exception("Помилка бази даних під час видалення запису: %s", exc)
+        logger.exception("Помилка бази даних під час видалення запису")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Внутрішня помилка сервера під час видалення запису.",
@@ -204,7 +204,7 @@ def bulk_create_records(
             status_code=status.HTTP_409_CONFLICT, detail=str(exc)
         ) from exc
     except sqlite3.Error as exc:
-        logger.exception("Помилка бази даних під час пакетного додавання: %s", exc)
+        logger.exception("Помилка бази даних під час пакетного додавання")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Внутрішня помилка сервера під час пакетного збереження.",

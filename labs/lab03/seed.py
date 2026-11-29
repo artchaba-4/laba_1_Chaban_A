@@ -67,8 +67,8 @@ def seed_database(seed_file: Path = SEED_PATH) -> None:
     try:
         raw_data = json.loads(seed_file.read_text(encoding="utf-8"))
         categories, records = validate_seed_data(raw_data)
-    except (json.JSONDecodeError, TypeError, ValueError) as exc:
-        logger.error("Помилка валідації початкових даних: %s", exc)
+    except (json.JSONDecodeError, TypeError, ValueError):
+        logger.error("Помилка валідації початкових даних")
         return
 
     with closing(get_connection()) as connection:

@@ -225,30 +225,25 @@ def bulk_create_records(items: list[RecordCreate]) -> list[dict]:
     """Пакетне атомарне додавання записів у межах однієї транзакції."""
     created_ids: list[int] = []
     with closing(get_connection()) as connection:
-        try:
-            with connection:
-                for item in items:
-                    try:
-                        cursor = connection.execute(
-                            """
-                            INSERT INTO records (code, title, category_id, value, status)
-                            VALUES (?, ?, ?, ?, ?)
-                            """,
-                            (
-                                item.code,
-                                item.title,
-                                item.category_id,
-                                item.value,
-                                item.status,
-                            ),
-                        )
-                        created_ids.append(int(cursor.lastrowid))
-                    except sqlite3.IntegrityError as exc:
-                        _handle_record_integrity_error(
-                            connection, item.category_id, exc
-                        )
-        except (NotFoundError, ConflictError):
-            raise
+        with connection:
+            for item in items:
+                try:
+                    cursor = connection.execute(
+                        """
+                        INSERT INTO records (code, title, category_id, value, status)
+                        VALUES (?, ?, ?, ?, ?)
+                        """,
+                        (
+                            item.code,
+                            item.title,
+                            item.category_id,
+                            item.value,
+                            item.status,
+                        ),
+                    )
+                    created_ids.append(int(cursor.lastrowid))
+                except sqlite3.IntegrityError as exc:
+                    _handle_record_integrity_error(connection, item.category_id, exc)
 
         placeholders = ", ".join("?" for _ in created_ids)
         rows = connection.execute(
